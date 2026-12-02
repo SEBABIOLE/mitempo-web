@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MiTurno · Agenda con asistente de WhatsApp · MiTempo</title>
+<link rel="canonical" href="https://mitempo.app/miturno/">
+<meta name="description" content="Tus clientas reservan, cambian y cancelan turnos por WhatsApp, sin que vos contestes. Agenda, recordatorios y avisos para peluquerías, barberías, estética y uñas.">
+<meta property="og:title" content="MiTurno · Turnos por WhatsApp para peluquerías y estética">
+<meta property="og:description" content="Un asistente que agenda, reprograma y recuerda los turnos por WhatsApp. Primer mes gratis.">
+<meta property="og:image" content="https://mitempo.app/assets/og-mitempo.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/favicon-48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/theme.css">
+<script defer src="../assets/motion.js"></script>
+<style>
+:root{
+  --bg:#1a1511; --surface:#231c16; --border:#3a2e24;
+  --text-soft:#d6cabd; --text-mute:#b3a595; --text-faint:#978876;
+  --accent-1:#d9732b; --accent-2:#ffb27a; --on-accent:#2a1305;
+}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,0.4)}
+.panel-bar{height:38px;background:#14100c;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:7px;padding:0 14px}
+.panel-dot{width:10px;height:10px;border-radius:50%;background:var(--border)}
+.panel-url{flex:1;margin-left:8px;background:var(--bg);border:1px solid var(--border);border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-mute);padding:4px 12px;font-weight:600}
+.panel-body{padding:20px}
+.agenda-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.agenda-head b{font-size:15px;color:#fff}
+.agenda-head span{font-size:11.5px;color:var(--text-mute)}
+.slot{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--border);font-size:12.5px}
+.slot:first-of-type{border-top:none}
+.slot time{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-mute)}
+.slot b{display:block;color:#fff;font-size:12.5px}
+.slot span{font-size:11px;color:var(--text-mute)}
+.slot-tag{font-size:10px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:3px 8px;border-radius:5px}
+.tag-ok{background:rgba(52,211,153,0.15);color:#34d399}
+.tag-wait{background:rgba(255,184,74,0.15);color:#ffb84a}
+.tag-free{background:rgba(255,255,255,0.07);color:var(--text-mute)}
+.ejemplo{font-size:11.5px;color:var(--text-faint);margin-top:10px}
+.how-grid-4{grid-template-columns:repeat(4,1fr)}
+.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:820px;margin:0 auto}
+.plan{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:32px 30px}
+.plan.destacado{border-color:var(--accent-2)}
+.plan h3{font-size:19px;margin:0 0 4px;color:#fff}
+.plan .quien{font-size:13px;color:var(--text-mute);margin:0 0 18px}
+.plan .precio{font-size:38px;font-weight:800;color:#fff;letter-spacing:-0.02em}
+.plan .precio small{font-size:14px;font-weight:600;color:var(--text-mute);letter-spacing:0}
+.plan ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:9px}
+.plan li{font-size:14px;color:var(--text-soft);padding-left:22px;position:relative;line-height:1.45}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--accent-2);font-weight:800}
+.precio-nota{max-width:820px;margin:22px auto 0;text-align:center;font-size:13.5px;color:var(--text-mute);line-height:1.7}
+.faq{max-width:760px;margin:0 auto;display:grid;gap:12px}
+.faq details{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 20px}
+.faq summary{cursor:pointer;font-weight:700;color:#fff;font-size:15px}
+.faq p{margin:12px 0 0;color:var(--text-soft);font-size:14.5px;line-height:1.65}
+@media(max-width:960px){
+.chat-float{display:none}
+.how-grid-4{grid-template-columns:1fr}
+.plans{grid-template-columns:1fr}
+.slot{grid-template-columns:44px 1fr auto}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MiTurno","alternateName":"MiTurno · Agenda con asistente de WhatsApp · MiTempo","url":"https://mitempo.app/miturno/","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Agenda de turnos con asistente de WhatsApp para peluquerías, barberías, estética y uñas.","offers":[{"@type":"Offer","name":"Individual","price":"40000","priceCurrency":"ARS"},{"@type":"Offer","name":"Equipo","price":"60000","priceCurrency":"ARS"}]}</script>
+</head>
+<body>
+<header>
+<div class="container nav">
+<a href="/miturno/" class="brand"><div class="brand-mark"><img src="/favicon-192.png" alt="MiTempo"></div><div class="brand-name">MiTurno<small>Turnos por WhatsApp</small></div></a>
+<nav class="nav-links">
+<a href="/">← MiTempo</a>
+<a href="#funciones">Funciones</a>
+<a href="#como">Cómo funciona</a>
+<a href="#precios" class="cta">Ver precios</a>
+</nav>
+<button class="nav-burger" aria-label="Menú" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div>
+</header>
+
+<main>
+<section class="hero">
+<div class="container hero-grid">
+<div>
+<div class="hero-kicker">MiTurno · Turnos por WhatsApp</div>
+<h1>Tus clientas reservan solas. Vos seguís trabajando.</h1>
+<p>Un asistente que contesta por WhatsApp, agenda, cambia y cancela turnos, y avisa el día anterior para que nadie falte. Para peluquerías, barberías, estética y uñas.</p>
+<div class="hero-actions">
+<a href="#consulta" class="btn-primary">Quiero probarlo</a>
+<a href="#precios" class="btn-ghost">Ver precios</a>
+</div>
+<div class="hero-note">Primer mes gratis · Sin costo de instalación</div>
+</div>
+<div class="hero-visual">
+<div class="panel">
+<div class="panel-bar">
+<div class="panel-dot"></div><div class="panel-dot"></div><div class="panel-dot"></div>
+<div class="panel-url">tu-local · agenda de hoy</div>
+</div>
+<div class="panel-body">
+<div class="agenda-head"><b>Jueves</b><span>5 turnos · 1 lugar libre</span></div>
+<div class="slot"><time>10:00</time><div><b>Corte y brushing</b><span>Carolina · con Sofía</span></div><span class="slot-tag tag-ok">Confirmado</span></div>
+<div class="slot"><time>11:30</time><div><b>Color</b><span>Lucía · con Sofía</span></div><span class="slot-tag tag-wait">Sin responder</span></div>
+<div class="slot"><time>15:00</time><div><b>Manicuría</b><span>Romina · con Marina</span></div><span class="slot-tag tag-ok">Confirmado</span></div>
+<div class="slot"><time>16:30</time><div><b>Libre</b><span>Se ofrece a la lista de espera</span></div><span class="slot-tag tag-free">Libre</span></div>
+</div>
+</div>
+<div class="chat-float">
+<div class="chat-head"><img src="/favicon-192.png" alt=""><div><b>Tu local</b><span>en línea</span></div></div>
+<div class="chat-body">
+<div class="msg out">Hola, ¿tenés turno para corte el viernes?<small>20:41</small></div>
+<div class="msg in">Sí. El viernes tengo 10:00, 12:30 y 17:00. ¿Cuál te viene bien?<small>20:41</small></div>
+<div class="msg out">17:00<small>20:42</small></div>
+<div class="msg in">Listo, quedaste el viernes a las 17:00. Te escribo el jueves para confirmar.<small>20:42</small></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="reveal">
+<div class="container">
+<div class="section-head">
+<div class="kicker">Para quién</div>
+<h2 class="section-title">Para locales donde el turno es el negocio.</h2>
+<p class="section-sub">Si hoy contestás mensajes entre clienta y clienta para pasar horarios, MiTurno lo hace por vos.</p>
+</div>
+<div class="audience">
+<div class="audience-card reveal"><div class="audience-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/></svg></div><b>Peluquerías</b><span>Corte, color, peinado</span></div>
+<div class="audience-card reveal"><div class="audience-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.3-6.2-4.5-6.2 4.5 2.4-7.3L2 9.4h7.6z"/></svg></div><b>Estética</b><span>Faciales, depilación, masajes</span></div>
+<div class="audience-card reveal"><div class="audience-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><b>Barberías</b><span>Corte y barba</span></div>
+<div class="audience-card reveal"><div class="audience-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4-3 7-6 7-11a7 7 0 0 0-14 0c0 5 3 8 7 11z"/></svg></div><b>Uñas</b><span>Manicuría y esmaltado</span></div>
+<div class="audience-card reveal"><div class="audience-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><b>Con equipo</b><span>Hasta 3 profesionales y más</span></div>
+</div>
+</div>
+</section>
+
+<section id="funciones" class="reveal" style="background:var(--surface)">
+<div class="container">
+<div class="section-head">
+<div class="kicker">Funciones</div>
+<h2 class="section-title">Todo lo que pasa entre «hola» y el turno.</h2>
+</div>
+<div class="features">
+<div class="feature reveal">
+<div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+<h3>Reserva por WhatsApp</h3>
+<p>La clienta escribe como siempre. El asistente le ofrece los horarios libres del servicio y la profesional que pidió, y le deja el turno agendado.</p>
+</div>
+<div class="feature reveal">
+<div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
+<h3>Cambia y cancela sin llamarte</h3>
+<p>Reprograma o cancela desde el mismo chat. El lugar queda libre en la agenda y no te enterás tarde.</p>
+</div>
+<div class="feature reveal">
+<div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+<h3>Recordatorios que reducen faltas</h3>
+<p>El día anterior le escribe a cada clienta para que confirme. Si no contesta, insiste una vez. Vos ves en la agenda quién confirmó.</p>
+</div>
+<div class="feature reveal">
+<div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+<h3>Agenda por profesional</h3>
+<p>Cada profesional con sus servicios, sus horarios y sus días libres. Los feriados y los días cerrados no se ofrecen.</p>
+</div>
+<div class="feature reveal">
+<div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></div>
+<h3>Responde lo de siempre</h3>
+<p>Precios, dirección, formas de pago, qué llevar. Cargás las preguntas frecuentes una vez y el asistente las contesta. Si no sabe algo, no lo inventa: te avisa.</p>
+</div>
+<div class="feature reveal">
+<div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="10"/></svg></div>
+<h3>Lista de espera</h3>
+<p>Cuando alguien cancela, el lugar se ofrece a quien estaba esperando. Menos huecos en el día.</p>
+</div>
+<div class="feature reveal">
+<div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+<h3>Avisos para la dueña</h3>
+<p>Cuando una clienta pide algo que tenés que resolver vos, te llega el aviso a tu WhatsApp con lo que necesita.</p>
+</div>
+<div class="feature reveal">
+<div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="10.5" r="2.5"/><circle cx="8.5" cy="7.5" r="2.5"/><circle cx="6.5" cy="12.5" r="2.5"/><path d="M12 22a10 10 0 1 1 10-10c0 2.5-2 3-4 3h-2a2 2 0 0 0-1 3.7c.7.5.4 3.3-3 3.3z"/></svg></div>
+<h3>Con la marca de tu local</h3>
+<p>Tu logo, tus colores y tu nombre en la agenda. Lo configurás vos en unos minutos al empezar.</p>
+</div>
+<div class="feature reveal">
+<div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
+<h3>Número de WhatsApp propio</h3>
+<p>Tu local atiende desde su propio número, con el nombre de tu negocio. Tus clientas le escriben a tu local, no a una marca ajena.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="como" class="reveal">
+<div class="container">
+<div class="section-head">
+<div class="kicker">Cómo funciona</div>
+<h2 class="section-title">De cero a atender en pocos días.</h2>
+<p class="section-sub">Vos ponés los datos de tu local. Nosotros preparamos el número y lo probamos antes de abrirlo a tus clientas.</p>
+</div>
+<div class="how-grid how-grid-4">
+<div class="how-step"><div class="how-num">01</div><h3>Nos contás de tu local</h3><p>Escribís por WhatsApp o dejás tus datos acá abajo. Te creamos la cuenta y te llega el acceso.</p></div>
+<div class="how-step"><div class="how-num">02</div><h3>Cargás tu negocio</h3><p>Un asistente de primera vez te guía: logo, colores, servicios y precios, horarios y profesionales. Unos minutos.</p></div>
+<div class="how-step"><div class="how-num">03</div><h3>Probamos con tu número</h3><p>Dejamos funcionando tu número de WhatsApp. Al principio atiende solo a vos, para que pruebes reservar, cambiar y cancelar.</p></div>
+<div class="how-step"><div class="how-num">04</div><h3>Abrís a tus clientas</h3><p>Cuando estés conforme, lo abrimos. Les avisás el número y el asistente empieza a agendar.</p></div>
+</div>
+</div>
+</section>
+
+<section id="precios" class="reveal" style="background:var(--surface)">
+<div class="container">
+<div class="section-head centered">
+<div class="kicker">Precios</div>
+<h2 class="section-title">Un precio fijo por mes, sin costo de instalación.</h2>
+<p class="section-sub">El primer mes es gratis. Después se paga con suscripción de Mercado Pago y se cancela cuando quieras.</p>
+</div>
+<div class="plans">
+<div class="plan">
+<h3>Individual</h3>
+<p class="quien">Para quien trabaja sola</p>
+<div class="precio">$40.000 <small>/ mes</small></div>
+<ul>
+<li>1 profesional</li>
+<li>Asistente de WhatsApp con tu número propio</li>
+<li>Agenda con tu marca</li>
+<li>Recordatorios y lista de espera</li>
+<li>Avisos para la dueña</li>
+</ul>
+</div>
+<div class="plan destacado">
+<h3>Equipo</h3>
+<p class="quien">Para locales con más de una profesional</p>
+<div class="precio">$60.000 <small>/ mes</small></div>
+<ul>
+<li>Hasta 3 profesionales</li>
+<li>Todo lo del plan Individual</li>
+<li>Agenda y horarios por profesional</li>
+<li>Profesional extra: +$10.000 por mes</li>
+</ul>
+</div>
+</div>
+<p class="precio-nota">Precios en pesos, IVA incluido. Los recordatorios entran en el precio, con un uso razonable de hasta 250 turnos por profesional por mes.</p>
+</div>
+</section>
+
+<section class="reveal">
+<div class="container">
+<div class="section-head centered">
+<div class="kicker">Preguntas</div>
+<h2 class="section-title">Antes de que preguntes.</h2>
+</div>
+<div class="faq">
+<details><summary>¿Mis clientas tienen que instalar algo?</summary><p>No. Le escriben a tu número de WhatsApp como a cualquier contacto.</p></details>
+<details><summary>¿Puedo usar el número que ya tengo?</summary><p>Lo más simple es un número nuevo para el local, porque un número que ya usa la aplicación de WhatsApp no siempre se puede conectar. Te explicamos las opciones cuando nos escribas.</p></details>
+<details><summary>¿Qué pasa si el asistente no sabe responder?</summary><p>No inventa. Te avisa a vos por WhatsApp con lo que la clienta necesitaba, para que lo resuelvas.</p></details>
+<details><summary>¿Tengo que dejar mi tarjeta para el mes gratis?</summary><p>El primer mes es gratis. Antes de que termine te avisamos, y recién ahí elegís si seguís con la suscripción.</p></details>
+<details><summary>¿Puedo cancelar cuando quiera?</summary><p>Sí. La suscripción se cancela desde Mercado Pago, sin permanencia.</p></details>
+<details><summary>¿Qué datos guarda?</summary><p>Nombre y teléfono de tus clientas, y sus turnos. Son tuyos y se usan solo para atender tu local. Está explicado en la <a href="/politicas.html">política de privacidad</a>.</p></details>
+</div>
+</div>
+</section>
+
+<section id="consulta" class="reveal" style="padding-top:0">
+<div class="container">
+<div class="section-head centered">
+<div class="kicker">Empezar</div>
+<h2 class="section-title">Contanos de tu local.</h2>
+<p class="section-sub">Sin compromiso. Te respondemos por WhatsApp con los pasos para arrancar.</p>
+</div>
+<div class="form-wrap">
+<form class="form-card" id="consultaForm">
+<div class="form-row"><label for="f-nombre">Tu nombre</label><input id="f-nombre" type="text" required placeholder="Ej: Lourdes"></div>
+<div class="form-row"><label for="f-negocio">Tu local</label><input id="f-negocio" type="text" required placeholder="Ej: Peluquería Estilo, 2 profesionales"></div>
+<div class="form-row"><label for="f-whatsapp">Tu WhatsApp</label><input id="f-whatsapp" type="tel" required placeholder="Ej: 3382 123456"></div>
+<div class="form-row"><label for="f-mensaje">¿Qué te gustaría resolver?</label><textarea id="f-mensaje" rows="4" placeholder="Ej: Paso el día contestando mensajes para dar turnos…"></textarea></div>
+<button type="submit">Enviar por WhatsApp</button>
+<div class="form-note">Se abre WhatsApp con tu mensaje armado: solo apretás enviar. También podés escribir a <a href="mailto:contacto@mitempo.app">contacto@mitempo.app</a>.</div>
+</form>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container footer-inner">
+<a href="/" class="brand"><div class="brand-mark"><img src="/favicon-192.png" alt="MiTempo"></div><div class="brand-name">MiTempo</div></a>
+<div class="footer-links">
+<a href="/control-de-gastos/">Control de Gastos</a>
+<a href="/terminos.html">Términos</a>
+<a href="/politicas.html">Privacidad</a>
+<a href="mailto:contacto@mitempo.app">Contacto</a>
+</div>
+<nav class="footer-links" aria-label="Productos" style="flex-basis:100%">
+<a href="/control-de-gastos/">Luca · Control de gastos</a>
+<a href="/gestion-de-negocio/">Boss · Gestión de negocio</a>
+<a href="/trato/">Trato · Presupuestos y facturas</a>
+<a href="/miturno/">MiTurno · Turnos por WhatsApp</a>
+<a href="https://cobrosolo.mitempo.app">CobroSolo · Cobranza</a>
+<a href="/servicios/">Servicios a medida</a>
+</nav>
+<div class="footer-copy">© 2026 MiTempo.app · MiTempo (Luca, Trato, CobroSolo y MiTurno) es un servicio operado por BIOLE SEBASTIAN</div>
+</div>
+</footer>
+
+<script>
+document.getElementById('consultaForm').addEventListener('submit',function(e){
+e.preventDefault();
+const v=id=>document.getElementById(id).value.trim();
+const msg=`Hola! Quiero probar MiTurno (turnos por WhatsApp).\nNombre: ${v('f-nombre')}\nLocal: ${v('f-negocio')}\nMi WhatsApp: ${v('f-whatsapp')}\n\n${v('f-mensaje')}`;
+window.location.href='https://wa.me/5493382416087?text='+encodeURIComponent(msg);
+});
+</script>
+<!-- WhatsApp MiTempo --><a class="mt-wa" href="https://wa.me/5493382416087?text=Hola%21%20Vi%20MiTurno%20%28turnos%20por%20WhatsApp%29%20en%20mitempo.app%20y%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>Escribinos</span></a><style>.mt-wa{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:8px;background:#0f7a3f;color:#fff;text-decoration:none;font:600 15px/1 system-ui,-apple-system,Segoe UI,sans-serif;padding:13px 18px 13px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.35)}.mt-wa:hover{background:#0b6a35}.mt-wa svg{width:24px;height:24px;fill:#fff;flex:none}@media(max-width:600px){.mt-wa span{display:none}.mt-wa{padding:14px}}</style><!-- End WhatsApp MiTempo --><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2a59b90756b641729065e42d87963ab8"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
